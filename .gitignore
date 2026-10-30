@@ -7,3 +7,6 @@ website/vercel/lemmy-portfolio-*/
 
 # Local preview config
 .claude/
+
+# Rendered social videos (large; kept locally)
+website/video/
