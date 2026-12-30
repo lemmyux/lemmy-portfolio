@@ -4,6 +4,7 @@
 # Vercel project links (per machine) and build output made by website/vercel/build.sh
 .vercel/
 website/vercel/lemmy-portfolio-*/
+website/vercel/vitashield/
 
 # Local preview config
 .claude/
