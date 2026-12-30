@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
 <link rel="stylesheet" href="sub.css">
+<script src="rsp.js"></script>
 <style>
 /* Product page 1, built from Lemmy's Figma design (925-redesign, node 3185:16677). */
 .hero-btns .btn.ghost { background: rgba(232,230,236,.11); }
@@ -76,6 +77,7 @@
 @keyframes charge { 0% { background: #3d3d3d; } 30%, 80% { background: #8ef5c0; } }
 .box:hover .chip .sq, .box.hot .chip .sq { animation: dot 1.2s ease-in-out infinite; }
 </style>
+<link rel="stylesheet" href="rsp.css">
 </head>
 <body>
 <div class="page" id="page">
@@ -98,6 +100,7 @@
       <div><a class="item" href="blog.html">Blog</a></div>
     </nav>
     <button class="btn white cta" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <a class="pill" href="#logos">Trusted by scaling teams worldwide <svg class="arrow"><use href="#arrow"/></svg></a>
   <div class="hero-copy">

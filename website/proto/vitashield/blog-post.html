@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
 <link rel="stylesheet" href="sub.css">
+<script src="rsp.js"></script>
 <style>
 /* Blog post, built from Lemmy's Figma design (925-redesign, node 3185:18073). */
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 20; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, #0b7ff5, #4da3ff 60%, #8ef5c0); pointer-events: none; }
@@ -40,6 +41,7 @@ mark.g { --hl: #19ffbf; } mark.o { --hl: #d48d3e; }
 .grp.in mark { background-size: 100% 100%; }
 .grp.reveal:not(.in) mark { color: rgba(255,255,255,.47); }
 </style>
+<link rel="stylesheet" href="rsp.css">
 </head>
 <body>
 <div class="page" id="page">
@@ -62,6 +64,7 @@ mark.g { --hl: #19ffbf; } mark.o { --hl: #d48d3e; }
       <div><a class="item active" href="blog.html" aria-current="page">Blog</a></div>
     </nav>
     <button class="btn white cta" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <a class="pill" href="blog.html">Trusted by scaling teams worldwide <svg class="arrow"><use href="#arrow"/></svg></a>
   <div class="hero-copy wide">

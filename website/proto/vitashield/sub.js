@@ -6,14 +6,8 @@
   var page = document.getElementById('page');
   var VS = window.VS = { reduce: reduce, scale: 1 };
 
-  // Fit the 1440px design to the window: scale down on narrow windows, centre on wide ones.
-  function fit() {
-    var w = document.documentElement.clientWidth;
-    VS.scale = Math.min(1, w / 1440);
-    page.style.transform = 'scale(' + VS.scale + ')';
-    page.style.left = Math.max(0, (w - 1440) / 2) + 'px';
-    document.body.style.height = Math.ceil(page.offsetHeight * VS.scale) + 'px';
-  }
+  // Fit the 1440px design to the window (scaled on wide windows, a flowing layout on tablets and phones; see rsp.js).
+  function fit() { VS.scale = RSP.fit(page); }
   VS.fit = fit;
   fit();
   addEventListener('resize', fit);
@@ -43,8 +37,8 @@
   document.querySelectorAll('.dd').forEach(function (dd) {
     var btn = dd.querySelector('button');
     function set(on) { dd.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); }
-    dd.addEventListener('mouseenter', function () { set(true); });
-    dd.addEventListener('mouseleave', function () { set(false); });
+    dd.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !RSP.flow()) set(true); });
+    dd.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !RSP.flow()) set(false); });
     btn.addEventListener('click', function () { set(!dd.classList.contains('open')); });
   });
 
@@ -64,7 +58,7 @@
   document.querySelectorAll('a[href]').forEach(function (a) {
     var href = a.getAttribute('href');
     if (href.charAt(0) === '#') {
-      a.addEventListener('click', function (e) { var t = document.querySelector(href); if (!t) return; e.preventDefault(); var y = 0; for (var n = t; n && n !== page; n = n.offsetParent) y += n.offsetTop; glide(y * VS.scale, 900); });
+      a.addEventListener('click', function (e) { var t = document.querySelector(href); if (!t) return; e.preventDefault(); var y = 0; for (var n = t; n && n !== page; n = n.offsetParent) y += n.offsetTop; glide(Math.max(0, y * VS.scale - RSP.navOffset()), 900); });
     } else if (!a.target && !/^[a-z]+:/i.test(href)) {
       a.addEventListener('click', function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || reduce) return;

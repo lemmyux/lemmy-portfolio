@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
 <link rel="stylesheet" href="sub.css">
+<script src="rsp.js"></script>
 <style>
 /* Blog index, built from Lemmy's Figma design (925-redesign, node 3185:17823). */
 .hero.short { height: 603px; }
@@ -21,7 +22,7 @@
 .search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: #fff; font: 500 14px/1.4 var(--sans); letter-spacing: -0.2px; }
 .search input::placeholder { color: rgba(240,240,240,.55); }
 .chips { position: relative; display: flex; align-items: center; gap: 8px; height: 45px; padding: 8px; border-radius: 32px; background: rgba(232,230,236,.11); }
-.chips .ind { position: absolute; top: 8px; height: 29px; border-radius: 32px; background: #fff; transition: left .45s cubic-bezier(.2,.7,.2,1), width .45s cubic-bezier(.2,.7,.2,1); }
+.chips .ind { position: absolute; top: 8px; height: 29px; border-radius: 32px; background: #fff; transition: left .45s cubic-bezier(.2,.7,.2,1), top .45s cubic-bezier(.2,.7,.2,1), width .45s cubic-bezier(.2,.7,.2,1); }
 .chips button { position: relative; height: 29px; min-width: 61px; padding: 0 10px; border: 0; border-radius: 32px; background: rgba(255,255,255,.03); color: rgba(240,240,240,.6); font: 500 14px/1.4 var(--sans); letter-spacing: -0.2px; cursor: pointer; transition: color .3s; }
 .chips button:first-of-type { min-width: 64px; }
 .chips button:hover { color: #fff; }
@@ -46,6 +47,7 @@
 .empty { position: absolute; left: 0; right: 0; top: 200px; text-align: center; color: var(--dim); font-size: 16px; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .empty.show { opacity: 1; }
 </style>
+<link rel="stylesheet" href="rsp.css">
 </head>
 <body>
 <div class="page" id="page">
@@ -68,6 +70,7 @@
       <div><a class="item active" href="blog.html" aria-current="page">Blog</a></div>
     </nav>
     <button class="btn white cta" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <a class="pill" href="index.html">Trusted by scaling teams worldwide <svg class="arrow"><use href="#arrow"/></svg></a>
   <div class="hero-copy wide">
@@ -138,7 +141,8 @@
 (function () {
   var chips = document.querySelector('.chips'), ind = chips.querySelector('.ind'), q = document.getElementById('q');
   var posts = [].slice.call(document.querySelectorAll('.post')), empty = document.getElementById('empty'), cat = 'all', timer;
-  function place(b) { ind.style.left = b.offsetLeft + 'px'; ind.style.width = b.offsetWidth + 'px'; }
+  function place(b) { ind.style.left = b.offsetLeft + 'px'; ind.style.top = b.offsetTop + 'px'; ind.style.width = b.offsetWidth + 'px'; }
+  addEventListener('resize', function () { place(chips.querySelector('.on')); });
   place(chips.querySelector('.on'));
   if (document.fonts) document.fonts.ready.then(function () { place(chips.querySelector('.on')); });
   function apply() {

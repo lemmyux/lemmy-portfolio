@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
+<script src="rsp.js"></script>
 <style>
 /* VitaShield landing page, rebuilt in code from Lemmy's Figma design (port-with-claude, node 112:19442).
    The page is laid out at the design's 1440px width and scaled to fit whatever frame shows it.
@@ -120,6 +121,7 @@ section, header, footer { position: relative; width: 1440px; }
 
 /* ---------- Value proposition ---------- */
 .value { height: 660px; }
+.value-stage { position: absolute; inset: 0; }
 .value-art { position: absolute; left: 0; top: -19px; width: 1440px; height: 424px; z-index: 1; pointer-events: none; }
 .vflow { position: absolute; top: -19px; height: 424px; z-index: 1; pointer-events: none; -webkit-mask: url(art/value-mask.png) no-repeat; mask: url(art/value-mask.png) no-repeat; -webkit-mask-size: 1440px 424px; mask-size: 1440px 424px; background-repeat: repeat-x; background-size: 420px 100%; }
 .vflow.l { left: 0; width: 600px; -webkit-mask-position: 0 0; mask-position: 0 0; background-image: linear-gradient(90deg, transparent 0 70%, rgba(255,255,255,.9) 82%, transparent 84%); animation: vflowR 3.4s linear infinite; }
@@ -236,6 +238,7 @@ section, header, footer { position: relative; width: 1440px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal, .hero h1 .w, .tag, .hub { opacity: 1 !important; transform: none !important; filter: none !important; } .wire { stroke-dashoffset: 0 !important; } .flow, .vflow { display: none; } }
 </style>
+<link rel="stylesheet" href="rsp.css">
 </head>
 <body>
 <div class="page" id="page">
@@ -266,6 +269,7 @@ section, header, footer { position: relative; width: 1440px; }
       <div><a class="item" href="#foot">Blog</a></div>
     </nav>
     <button class="btn white cta" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <a class="pill" href="#logos">Trusted by scaling teams worldwide <svg class="arrow"><use href="#arrow"/></svg></a>
   <div class="hero-copy">
@@ -322,6 +326,7 @@ section, header, footer { position: relative; width: 1440px; }
 
 <!-- Value proposition -->
 <section class="value" id="value">
+  <div class="value-stage">
   <img class="shackle" src="art/value-shackle.png" alt="" width="200" height="112">
   <img class="value-art" src="art/value-art.png" alt="" width="1440" height="424">
   <i class="vflow l" aria-hidden="true"></i><i class="vflow r" aria-hidden="true"></i>
@@ -331,6 +336,7 @@ section, header, footer { position: relative; width: 1440px; }
   <div class="code-hint">Tap the keypad</div>
   <div class="cells" id="cells"></div>
   <svg class="dimmer yellow" viewBox="0 0 140 180" style="left:1300px;top:-19px;width:140px;height:180px" aria-hidden="true"><circle cx="92.5" cy="24.4" r="4.5" style="animation-delay:0.00s;animation-duration:2.00s"/><circle cx="135.1" cy="29.5" r="6.1" style="animation-delay:-1.89s;animation-duration:2.45s"/><circle cx="109.5" cy="31.5" r="5.7" style="animation-delay:-0.81s;animation-duration:2.90s"/><circle cx="84.3" cy="34.3" r="6.1" style="animation-delay:-2.70s;animation-duration:3.35s"/><circle cx="59.1" cy="36.2" r="5.7" style="animation-delay:-1.62s;animation-duration:2.00s"/><circle cx="127.6" cy="42.5" r="5.7" style="animation-delay:-0.54s;animation-duration:2.45s"/><circle cx="101.6" cy="44.9" r="5.7" style="animation-delay:-2.43s;animation-duration:2.90s"/><circle cx="119.3" cy="55.9" r="6.1" style="animation-delay:-1.35s;animation-duration:3.35s"/><circle cx="42.9" cy="63.0" r="6.1" style="animation-delay:-0.27s;animation-duration:2.00s"/><circle cx="135.5" cy="66.9" r="5.7" style="animation-delay:-2.16s;animation-duration:2.45s"/><circle cx="85.8" cy="71.3" r="6.1" style="animation-delay:-1.08s;animation-duration:2.90s"/><circle cx="59.9" cy="73.6" r="6.1" style="animation-delay:0.00s;animation-duration:3.35s"/><circle cx="103.2" cy="82.3" r="6.1" style="animation-delay:-1.89s;animation-duration:2.00s"/><circle cx="77.6" cy="84.7" r="6.1" style="animation-delay:-0.81s;animation-duration:2.45s"/><circle cx="51.6" cy="87.0" r="6.1" style="animation-delay:-2.70s;animation-duration:2.90s"/><circle cx="69.7" cy="98.0" r="6.1" style="animation-delay:-1.62s;animation-duration:3.35s"/><circle cx="43.3" cy="100.0" r="5.7" style="animation-delay:-0.54s;animation-duration:2.00s"/><circle cx="112.2" cy="105.9" r="6.1" style="animation-delay:-2.43s;animation-duration:2.45s"/><circle cx="87.0" cy="108.7" r="6.1" style="animation-delay:-1.35s;animation-duration:2.90s"/><circle cx="61.0" cy="111.0" r="5.7" style="animation-delay:-0.27s;animation-duration:3.35s"/><circle cx="129.9" cy="116.9" r="6.1" style="animation-delay:-2.16s;animation-duration:2.00s"/><circle cx="104.3" cy="119.3" r="6.1" style="animation-delay:-1.08s;animation-duration:2.45s"/><circle cx="78.8" cy="121.7" r="6.1" style="animation-delay:0.00s;animation-duration:2.90s"/><circle cx="52.8" cy="124.4" r="5.7" style="animation-delay:-1.89s;animation-duration:3.35s"/><circle cx="96.1" cy="132.3" r="5.7" style="animation-delay:-0.81s;animation-duration:2.00s"/><circle cx="70.1" cy="135.1" r="6.1" style="animation-delay:-2.70s;animation-duration:2.45s"/><circle cx="62.6" cy="147.7" r="6.1" style="animation-delay:-1.62s;animation-duration:2.90s"/></svg>
+  </div>
   <div class="value-copy">
     <h2 class="reveal">Value Proposition</h2>
     <p class="reveal">As blockchain dApps and AI agents become critical infrastructure, security can't be an afterthought. Our platform provides continuous security validation for smart contracts and runtime governance for AI agents purpose-built for teams that can't afford vulnerabilities or compliance failures.</p>
@@ -414,16 +420,12 @@ section, header, footer { position: relative; width: 1440px; }
   if (cover) document.body.classList.add('cover');
 
   // Fit the 1440px design to the frame: scale down to fit narrower frames, centre on wider ones.
+  // On the live site (rsp.js) wide windows scale it up too, and tablets and phones get a flowing layout instead.
   var scale = 1;
-  function fit() {
-    var w = document.documentElement.clientWidth;
-    scale = Math.min(1, w / 1440);
-    page.style.transform = 'scale(' + scale + ')';
-    page.style.left = Math.max(0, (w - 1440) / 2) + 'px';
-    document.body.style.height = Math.ceil(page.offsetHeight * scale) + 'px';
-  }
+  function fit() { scale = RSP.fit(page); }
   fit();
   addEventListener('resize', fit);
+  addEventListener('load', fit);
 
   function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
@@ -508,14 +510,14 @@ section, header, footer { position: relative; width: 1440px; }
   document.querySelectorAll('.dd').forEach(function (dd) {
     var btn = dd.querySelector('button');
     function set(on) { dd.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); }
-    dd.addEventListener('mouseenter', function () { set(true); });
-    dd.addEventListener('mouseleave', function () { set(false); });
+    dd.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !RSP.flow()) set(true); });
+    dd.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !RSP.flow()) set(false); });
     btn.addEventListener('click', function () { set(!dd.classList.contains('open')); });
   });
 
   // In-page links scroll smoothly (the page is scaled, so positions are scaled too).
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) { var t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); glide(t.offsetTop * scale, 900); });
+    a.addEventListener('click', function (e) { var t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); glide(Math.max(0, t.offsetTop * scale - RSP.navOffset()), 900); });
   });
 
   // Reveal sections as they come into view.

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
 <link rel="stylesheet" href="sub.css">
+<script src="rsp.js"></script>
 <style>
 /* Product page 2, built from Lemmy's Figma design (925-redesign, node 3185:17147). */
 @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -62,6 +63,7 @@
 @keyframes pulse { 0%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(234,255,37,0)); } 50% { filter: brightness(1.5) drop-shadow(0 0 10px rgba(180,220,255,.7)); } }
 .badge { position: absolute; left: 670px; top: 801.11px; }
 </style>
+<link rel="stylesheet" href="rsp.css">
 </head>
 <body>
 <div class="page" id="page">
@@ -84,6 +86,7 @@
       <div><a class="item" href="blog.html">Blog</a></div>
     </nav>
     <button class="btn white cta" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
   <a class="pill" href="#logos">Trusted by scaling teams worldwide <svg class="arrow"><use href="#arrow"/></svg></a>
   <div class="hero-copy wide">
