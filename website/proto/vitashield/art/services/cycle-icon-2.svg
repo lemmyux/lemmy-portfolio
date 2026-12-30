@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="88.0843" height="80.5305" viewBox="0 0 88.0843 80.5305" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1321314631">
+<circle id="Ellipse 11772" cx="43.8594" cy="39.2297" r="36.2677" stroke-width="3" stroke="#3D3D3D"/>
+<mask id="stroke0_0_343" fill="white">
+<path d="M63.7181 39.2297C63.7181 60.0882 55.0453 76.9974 44.3469 76.9974C33.6485 76.9974 24.9757 60.0882 24.9757 39.2297C24.9757 18.3712 33.6485 1.462 44.3469 1.462C55.0453 1.462 63.7181 18.3712 63.7181 39.2297Z"/>
+</mask>
+<ellipse id="Ellipse 11773" cx="44.3469" cy="39.2297" rx="19.3712" ry="37.7677" stroke-width="6" stroke="#3D3D3D" mask="url(#stroke0_0_343)"/>
+<path id="Vector 114" d="M75.4137 58.3572H12.4269" stroke-width="2" stroke="#3D3D3D"/>
+<path id="Vector 115" d="M88.0843 39.9607H0" stroke-width="2" stroke="#3D3D3D"/>
+<path id="Vector 116" d="M76.3884 21.4423H12.5488" stroke-width="2" stroke="#3D3D3D"/>
+<rect id="Rectangle 17274" x="75.9134" y="35.9529" width="7.89368" height="7.89368" fill="#3D3D3D" stroke="#3D3D3D"/>
+<rect id="Rectangle 17275" x="40.5218" y="72.1368" width="7.89368" height="7.89368" fill="#3D3D3D" stroke="#3D3D3D"/>
+<rect id="Rectangle 17276" x="4.03279" y="36.0138" width="7.89368" height="7.89368" fill="#3D3D3D" stroke="#3D3D3D"/>
+<rect id="Rectangle 17277" x="40.5218" y="0.5" width="7.89368" height="7.89368" fill="#3D3D3D" stroke="#3D3D3D"/>
+<rect id="Rectangle 17278" x="40.5218" y="35.9529" width="7.89368" height="7.89368" fill="#90FFC4" stroke="#3D3D3D"/>
+</g>
+</svg>

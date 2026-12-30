@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitaShield · AI Agent Control</title>
+<meta name="description" content="VitaShield runtime access control for AI agents: identity, permissions, policies and sandboxed tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
+<link rel="stylesheet" href="sub.css">
+<style>
+/* Product page 2, built from Lemmy's Figma design (925-redesign, node 3185:17147). */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+/* Hero orbit: floats, and a light runs around the rings (a turning cone of light cut to the artwork). */
+.orbit { position: absolute; left: 474.64px; top: 441.86px; width: 490.72px; height: 483.56px; animation: float 7s ease-in-out infinite; }
+.orbit img, .orbit .run { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orbit .run { -webkit-mask: url(art/agents/orbit.png) no-repeat 0 0 / 100% 100%; mask: url(art/agents/orbit.png) no-repeat 0 0 / 100% 100%; background: conic-gradient(from var(--a) at 50% 50%, transparent 0 70%, rgba(120,190,255,.25) 82%, rgba(220,240,255,.95) 90%, transparent 92%); animation: orbit 4.5s linear infinite; mix-blend-mode: screen; }
+.orbit:hover img { filter: brightness(1.2); }
+@keyframes orbit { to { --a: 360deg; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* Why this exists */
+.why { height: 590px; }
+.why .head { width: 1086px; }
+.why .txt { width: 345px; }
+
+/* Solution */
+.solution { height: 553px; overflow: hidden; }
+.solution::before { content: ""; position: absolute; inset: 0; background: url(art/agents/texture.png) 0 0 / 1042px 1042px; opacity: .25; pointer-events: none; }
+.sol { left: 101px; top: 130.5px; width: 786px; height: 292px; cursor: default; }
+.sol .txt { left: 15px; top: 39px; width: 760px; }
+.sol h2 { margin: 16px 0 0; font-family: var(--display); font-weight: 500; font-size: 48px; line-height: 43px; letter-spacing: -0.02em; text-transform: capitalize; }
+.sol .txt p.big { margin: 16px 0 0; font-size: 24px; line-height: 38px; letter-spacing: -0.03em; color: rgba(255,255,255,.65); }
+.guard { position: absolute; left: 1036.27px; top: 135.14px; width: 282.725px; height: 282.725px; transform: scale(.7); opacity: 0; transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity 1s; }
+.solution.in .guard { transform: none; opacity: 1; }
+.ring { position: absolute; inset: 0; animation: turn 16s linear infinite; }
+.ring i { position: absolute; inset: 0; }
+.ring img { position: absolute; left: 82.19px; top: 0; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.guard .sh { position: absolute; }
+.guard .smark { animation: beat 2.6s ease-in-out infinite; transform-origin: center; }
+@keyframes beat { 0%, 100% { filter: drop-shadow(0 0 0 rgba(77,163,255,0)); transform: scale(1); } 50% { filter: drop-shadow(0 0 14px rgba(77,163,255,.8)); transform: scale(1.04); } }
+.guard:hover .ring { animation-duration: 4s; }
+
+/* Core capabilities */
+.core { height: 1081px; }
+.cbox { position: absolute; left: 100px; top: 248px; width: 1240px; height: 784px; border: 1px solid #3d3d3d; overflow: hidden; }
+.cbox > img, .cbox > .ico, .cbox > .lyr { position: absolute; }
+.cap { position: absolute; padding: 12px; margin: -12px; width: 363px; cursor: default; transition: background .4s, opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.cap::before { content: ""; position: absolute; left: 0; top: 18px; width: 2px; height: 0; background: var(--blue-l); transition: height .5s cubic-bezier(.2,.7,.2,1); }
+.cap:hover { background: rgba(77,163,255,.06); }
+.cap:hover::before { height: 28px; }
+.cap .txt { position: static; }
+/* The capability stack drops into place layer by layer, then a scan of light runs down it. */
+.lyr { opacity: 0; translate: 0 -28px; transition: opacity .7s, translate .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d); }
+.core.in .lyr { opacity: 1; translate: 0 0; }
+.lyr .gl { animation: none; }
+.core.in .lyr .gl { animation: scan 4.2s cubic-bezier(.4,.1,.2,1) infinite; animation-delay: calc(var(--d) + 1.2s); background-image: linear-gradient(180deg, transparent 35%, rgba(150,205,255,.9) 50%, transparent 65%); background-size: 100% 300%; }
+@keyframes scan { 0% { background-position: 0 180%; } 28%, 100% { background-position: 0 -80%; } }
+.glow { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(234,255,37,0)); } 50% { filter: brightness(1.5) drop-shadow(0 0 10px rgba(180,220,255,.7)); } }
+.badge { position: absolute; left: 670px; top: 801.11px; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="chev" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+</defs></svg>
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="bars" id="bars"></div>
+  <header class="nav">
+    <a class="logo" href="index.html"><img src="art/nav-logo.png" alt="" width="28" height="34">VitaShield</a>
+    <nav class="menu" aria-label="Main">
+      <div><a class="item" href="index.html">Home</a></div>
+      <div class="dd"><button class="item active" type="button" aria-expanded="false">Product <svg class="chev"><use href="#chev"/></svg></button>
+        <div class="drop"><a href="services.html">Decentralized Security Services<small>Automated auditing for smart contracts</small></a><a href="ai-agents.html" aria-current="page">AI Agent Control<small>Real-time access control for AI operations</small></a></div></div>
+      <div><a class="item" href="index.html#trust">Pricing</a></div>
+      <div class="dd"><button class="item" type="button" aria-expanded="false">Documentation <svg class="chev"><use href="#chev"/></svg></button>
+        <div class="drop"><a href="#foot">Documentation<small>Guides and API reference</small></a><a href="#foot">Roadmap<small>What we're building next</small></a></div></div>
+      <div><a class="item" href="blog.html">Blog</a></div>
+    </nav>
+    <button class="btn white cta" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button>
+  </header>
+  <a class="pill" href="#logos">Trusted by scaling teams worldwide <svg class="arrow"><use href="#arrow"/></svg></a>
+  <div class="hero-copy wide">
+    <h1 id="headline">Control What AI Agents Can Do<br>Before They Do It</h1>
+    <p class="reveal">A runtime security platform that enforces policy-driven access control, tool permissions, and sandboxing for AI agents operating in regulated environments.</p>
+    <div class="hero-btns reveal d1"><button class="btn ghost" type="button">Demo request <svg class="arrow"><use href="#arrow"/></svg></button><button class="btn blue" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button></div>
+  </div>
+  <div class="orbit reveal d2"><img src="art/agents/orbit.png" alt="AI agent inside guarded orbits" width="490.72" height="483.56"><i class="run" aria-hidden="true"></i></div>
+  <div class="logos reveal d3" id="logos">
+    <img src="logos/givaudan.png" alt="Givaudan" width="173" height="60">
+    <img src="logos/beacons.png" alt="Beacons" width="164" height="60">
+    <img src="logos/google.png" alt="Google" width="123" height="60">
+    <img src="logos/drom.png" alt="Drom Fragrances" width="132" height="60">
+    <img src="logos/amazon.png" alt="Amazon" width="123" height="60">
+    <img src="logos/godaddy.png" alt="GoDaddy" width="202" height="60">
+  </div>
+</section>
+
+<!-- Why this exists -->
+<section class="why" id="why">
+  <div class="head reveal"><p class="eyebrow yellow">Problem</p><h2>Why This Exists</h2>
+    <p style="width:993px">From self-serve hardening to expert-led reviews and soon, verifiable on-chain certificates AuditDApps helps you catch issues early and prove security with confidence.</p></div>
+  <button class="btn blue head-btn reveal" type="button">Demo request <svg class="arrow"><use href="#arrow"/></svg></button>
+  <article class="box soft reveal d1" style="left:99.01px;top:285px;width:599px;height:223px">
+    <img class="brk top" src="art/agents/why-top-1.svg" alt="" style="left:-0.49px;top:-0.5px" width="597.653" height="25"><img class="brk flip" src="art/agents/why-bottom-1.svg" alt="" style="left:-0.34px;top:195.15px" width="597.303" height="26">
+    <div class="txt" style="left:15px;top:63px"><h3>AI agents today:</h3><ul><li>Execute tools autonomously</li><li>Access APIs, databases, wallets, and internal systems</li><li>Make decisions without strong runtime constraints</li></ul></div>
+    <span class="ico pop" style="left:443.52px;top:68.44px;width:89.03px;height:81.5px;--m:url(art/agents/why-icon-1.svg)"><img src="art/agents/why-icon-1.svg" alt="" width="89.03" height="81.5"><i class="gl"></i></span>
+  </article>
+  <article class="box soft reveal d2" style="left:740.01px;top:285px;width:599px;height:223px">
+    <img class="brk top" src="art/agents/why-top-2.svg" alt="" style="left:-0.49px;top:-0.5px" width="597.292" height="25"><img class="brk flip" src="art/agents/why-bottom-2.svg" alt="" style="left:-0.34px;top:195.5px" width="596.943" height="26">
+    <div class="txt" style="left:15.15px;top:54.16px"><h3>In regulated environments, this creates:</h3><ul><li>Data leakage risks</li><li>Compliance violations</li><li>Irreversible actions with no approval gates</li><li>Lack of accountability and auditability</li></ul></div>
+    <span class="ico pop" style="left:434.76px;top:59.55px;width:126.266px;height:130.451px;--m:url(art/agents/why-icon-2.svg)"><img src="art/agents/why-icon-2.svg" alt="" width="126.266" height="130.451"><i class="gl"></i></span>
+  </article>
+</section>
+
+<!-- Solution -->
+<section class="solution" id="solution">
+  <article class="box soft sol reveal">
+    <img class="brk top" src="art/agents/solution-top.svg" alt="" style="left:-0.49px;top:-0.5px" width="784.505" height="25"><img class="brk flip" src="art/agents/solution-bottom.svg" alt="" style="left:-0.34px;top:263.5px" width="784.357" height="26">
+    <div class="txt"><p class="eyebrow pinkc">Solution</p><h2>Solution Overview</h2>
+      <p class="big">Runtime Agent Access Control acts as a policy enforcement layer between AI agents and the systems they interact with. Agents don’t act freely. They act within explicitly defined, auditable boundaries.</p></div>
+  </article>
+  <div class="guard">
+    <div class="ring" aria-hidden="true"><i style="transform:rotate(0deg)"><img src="art/agents/ring-arc.png" alt="" width="145" height="31.29"></i><i style="transform:rotate(69.07deg)"><img src="art/agents/ring-arc.png" alt="" width="145" height="31.29"></i><i style="transform:rotate(138.14deg)"><img src="art/agents/ring-arc.png" alt="" width="145" height="31.29"></i><i style="transform:rotate(-152.78deg)"><img src="art/agents/ring-arc.png" alt="" width="145" height="31.29"></i><i style="transform:rotate(-83.71deg)"><img src="art/agents/ring-arc.png" alt="" width="145" height="31.29"></i></div>
+    <img class="sh" src="art/agents/shield-outer.svg" alt="" style="left:57.64px;top:42.3px" width="171.429" height="212.179">
+    <img class="sh" src="art/agents/shield-inner.svg" alt="" style="left:68.89px;top:54.93px" width="148.947" height="185.481">
+    <img class="sh smark" src="art/agents/shield-mark.svg" alt="VitaShield guard" style="left:94px;top:85.39px" width="94.7205" height="111.942">
+  </div>
+</section>
+
+<!-- Core capabilities -->
+<section class="core" id="core">
+  <div class="head reveal"><p class="eyebrow orange">Offers</p><h2>Core Capabilities</h2>
+    <p>A clear, repeatable path from project setup to shareable proof of security—built for modern web3 teams.</p></div>
+  <button class="btn blue head-btn reveal" type="button">Demo request <svg class="arrow"><use href="#arrow"/></svg></button>
+  <div class="cbox">
+    <img src="art/agents/core-side-l.svg" alt="" style="left:-2.41px;top:-42.68px" width="401.921" height="869.273">
+    <img src="art/agents/core-side-r.svg" alt="" style="left:839.04px;top:-42.68px;transform:rotate(180deg)" width="401.921" height="869.273">
+    <div class="cap reveal d1" style="left:28.78px;top:156px"><div class="txt"><h3>Agent Identity &amp; Permissions</h3><ul><li>Each agent has a unique identity</li><li>Explicitly defined permissions (what it can and cannot do)</li><li>Scoped access to tools, APIs, files, and networks</li></ul></div></div>
+    <div class="cap reveal d2" style="left:29px;top:531px"><div class="txt"><h3>Policy-Driven Runtime Controls</h3><ul><li>Define policies such as:</li></ul><ol><li>“Read-only access only”</li><li>“Human approval required for irreversible actions”</li><li>“No access to production data”</li></ol><ul><li>Policies enforced at execution time, not just design time</li></ul></div></div>
+    <div class="cap reveal d1" style="left:870.78px;top:156px"><div class="txt"><h3>Tool Sandboxing</h3><ul><li>Tools are executed in controlled, isolated environments</li><li>Prevents agents from escalating privileges</li><li>Limits blast radius of misaligned behaviour</li></ul></div></div>
+    <div class="cap reveal d2" style="left:871.5px;top:531px"><div class="txt"><h3>Manual Audit by Blockchain Experts</h3><p>For teams needing deeper assurance, our experts perform manual reviews to uncover intricate risks, validate fixes, and provide clear, prioritized recommendations.</p></div></div>
+    <span class="lyr" style="--d:0s"><img src="art/agents/stack-frame.svg" alt="" style="position:absolute;left:506.46px;top:100.87px" width="227.078" height="582.572"></span>
+    <span class="ico lyr" style="--d:0.15s;left:517.37px;top:103.73px;width:205.11px;height:90.1142px;--m:url(art/agents/stack-layer-1.svg)"><img src="art/agents/stack-layer-1.svg" alt="" width="205.11" height="90.1142"><i class="gl"></i></span>
+    <span class="ico lyr glow" style="--d:0.22s;left:580px;top:129px;width:71px;height:43px;--m:url(art/agents/stack-chip.svg)"><img src="art/agents/stack-chip.svg" alt="" width="71" height="43"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.29s;left:529.18px;top:195.04px;width:181.627px;height:104.825px;--m:url(art/agents/stack-grid-2.svg)"><img src="art/agents/stack-grid-2.svg" alt="" width="181.627" height="104.825"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.36s;left:517.01px;top:263.74px;width:208.039px;height:74.4832px;--m:url(art/agents/stack-layer-3.svg)"><img src="art/agents/stack-layer-3.svg" alt="" width="208.039" height="74.4832"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.43s;left:584.61px;top:286.41px;width:75.9261px;height:32.3529px;--m:url(art/agents/stack-dots.svg)"><img src="art/agents/stack-dots.svg" alt="" width="75.9261" height="32.3529"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.50s;left:529.81px;top:339.95px;width:181.609px;height:122.74px;--m:url(art/agents/stack-grid-4.svg)"><img src="art/agents/stack-grid-4.svg" alt="" width="181.609" height="122.74"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.57s;left:515.77px;top:407.71px;width:207.178px;height:93.511px;--m:url(art/agents/stack-layer-4.svg)"><img src="art/agents/stack-layer-4.svg" alt="" width="207.178" height="93.511"><i class="gl"></i></span>
+    <span class="ico lyr glow" style="--d:0.64s;left:565.2px;top:427.44px;width:108.985px;height:54.0627px;--m:url(art/agents/stack-core.svg)"><img src="art/agents/stack-core.svg" alt="" width="108.985" height="54.0627"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.71s;left:531.76px;top:521.89px;width:181.627px;height:55.5124px;--m:url(art/agents/stack-grid-5.svg)"><img src="art/agents/stack-grid-5.svg" alt="" width="181.627" height="55.5124"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.78s;left:518.37px;top:537.37px;width:208.013px;height:80.7368px;--m:url(art/agents/stack-layer-5.svg)"><img src="art/agents/stack-layer-5.svg" alt="" width="208.013" height="80.7368"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.85s;left:519.5px;top:605.46px;width:99.9289px;height:39.2883px;--m:url(art/agents/stack-base.svg)"><img src="art/agents/stack-base.svg" alt="" width="99.9289" height="39.2883"><i class="gl"></i></span>
+    <span class="ico lyr" style="--d:0.92s;left:624.6px;top:619.77px;width:1px;height:61.4095px;--m:url(art/agents/stack-stem.svg)"><img src="art/agents/stack-stem.svg" alt="" width="1" height="61.4095"><i class="gl"></i></span>
+  </div>
+  <img class="badge reveal d4" src="art/agents/stack-badge.svg" alt="" width="100" height="54">
+</section>
+
+<!-- Footer (same as the landing page) -->
+<footer class="foot dots-bg" id="foot">
+  <i class="vline" style="left:100px"></i><i class="vline" style="left:1340px"></i>
+  <img class="pixel" src="art/foot-pixel.png" alt="" width="102" height="78">
+  <div class="cols">
+    <div><h4>Company</h4><a href="index.html#trust">Pricing</a><a href="index.html#who">How it works</a></div>
+    <div><h4>Resources</h4><a href="#foot">Documentation</a><a href="#foot">Roadmap</a></div>
+    <div><h4>Ecosystem</h4><a href="#foot">Terms &amp; Conditions</a><a href="#foot">Cookie Policy</a></div>
+    <div><h4>Connect</h4><a href="#foot">X(Twitter)</a><a href="#foot">LinkedIn</a></div>
+  </div>
+  <div class="mark"><img src="art/foot-mark.png" alt="Vitashield" width="1016" height="171"><svg class="dimmer shieldots" viewBox="0 0 150 171" style="left:0px;top:0px;width:150px;height:171px" aria-hidden="true"><circle cx="64.2" cy="15.0" r="4.3" style="animation-delay:0.00s;animation-duration:2.00s"/><circle cx="82.3" cy="15.0" r="4.3" style="animation-delay:-1.89s;animation-duration:2.45s"/><circle cx="31.1" cy="35.8" r="7.9" style="animation-delay:-0.81s;animation-duration:2.90s"/><circle cx="55.1" cy="36.2" r="7.5" style="animation-delay:-2.70s;animation-duration:3.35s"/><circle cx="91.7" cy="36.2" r="7.5" style="animation-delay:-1.62s;animation-duration:2.00s"/><circle cx="115.8" cy="36.2" r="7.5" style="animation-delay:-0.54s;animation-duration:2.45s"/><circle cx="9.8" cy="39.4" r="4.3" style="animation-delay:-2.43s;animation-duration:2.90s"/><circle cx="137.0" cy="39.4" r="4.3" style="animation-delay:-1.35s;animation-duration:3.35s"/><circle cx="58.7" cy="57.1" r="4.8" style="animation-delay:-0.27s;animation-duration:2.00s"/><circle cx="88.6" cy="57.5" r="4.3" style="animation-delay:-2.16s;animation-duration:2.45s"/><circle cx="31.1" cy="66.2" r="7.5" style="animation-delay:-1.08s;animation-duration:2.90s"/><circle cx="115.8" cy="66.5" r="7.9" style="animation-delay:0.00s;animation-duration:3.35s"/><circle cx="10.2" cy="69.3" r="4.3" style="animation-delay:-1.89s;animation-duration:2.00s"/><circle cx="137.0" cy="69.3" r="4.3" style="animation-delay:-0.81s;animation-duration:2.45s"/><circle cx="58.7" cy="81.1" r="4.3" style="animation-delay:-2.70s;animation-duration:2.90s"/><circle cx="87.4" cy="81.1" r="5.1" style="animation-delay:-1.62s;animation-duration:3.35s"/><circle cx="34.3" cy="93.7" r="4.3" style="animation-delay:-0.54s;animation-duration:2.00s"/><circle cx="112.6" cy="93.7" r="4.3" style="animation-delay:-2.43s;animation-duration:2.45s"/><circle cx="73.6" cy="96.9" r="7.5" style="animation-delay:-1.35s;animation-duration:2.90s"/><circle cx="9.8" cy="100.0" r="4.3" style="animation-delay:-0.27s;animation-duration:3.35s"/><circle cx="137.0" cy="100.0" r="4.3" style="animation-delay:-2.16s;animation-duration:2.00s"/><circle cx="34.3" cy="117.7" r="4.8" style="animation-delay:-1.08s;animation-duration:2.45s"/><circle cx="58.7" cy="118.1" r="4.3" style="animation-delay:0.00s;animation-duration:2.90s"/><circle cx="88.6" cy="118.1" r="4.3" style="animation-delay:-1.89s;animation-duration:3.35s"/><circle cx="112.6" cy="118.1" r="4.3" style="animation-delay:-0.81s;animation-duration:2.00s"/><circle cx="33.9" cy="135.5" r="4.3" style="animation-delay:-2.70s;animation-duration:2.45s"/><circle cx="58.3" cy="135.5" r="4.3" style="animation-delay:-1.62s;animation-duration:2.90s"/><circle cx="88.6" cy="135.8" r="4.8" style="animation-delay:-0.54s;animation-duration:3.35s"/><circle cx="112.6" cy="135.8" r="4.3" style="animation-delay:-2.43s;animation-duration:2.00s"/><circle cx="52.4" cy="154.0" r="4.0" style="animation-delay:-1.35s;animation-duration:2.45s"/><circle cx="94.5" cy="154.0" r="4.3" style="animation-delay:-0.27s;animation-duration:2.90s"/><circle cx="76.4" cy="166.2" r="4.3" style="animation-delay:-2.16s;animation-duration:3.35s"/></svg><i class="shine" aria-hidden="true"></i></div>
+  <div class="track" aria-hidden="true"><div id="track"></div></div>
+</footer>
+</div>
+<script src="sub.js"></script>
+<script>
+// The base plate sits at a slight angle, as in the design.
+var base = document.querySelector('.lyr img[src$="stack-base.svg"]'); if (base) base.parentNode.style.transform = 'rotate(6.33deg)';
+</script>
+</body>
+</html>

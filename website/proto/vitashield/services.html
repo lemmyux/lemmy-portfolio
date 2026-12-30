@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitaShield · Decentralized Security Services</title>
+<meta name="description" content="VitaShield decentralized security services: self-audits, expert manual audits and on-chain certificates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
+<link rel="stylesheet" href="sub.css">
+<style>
+/* Product page 1, built from Lemmy's Figma design (925-redesign, node 3185:16677). */
+.hero-btns .btn.ghost { background: rgba(232,230,236,.11); }
+/* Hero shield: floats, with a light band sweeping across its own shape. */
+.shield { position: absolute; left: 367.5px; top: 470px; width: 643px; height: 391px; animation: float 6s ease-in-out infinite; }
+.shield .crop { position: absolute; inset: 0; overflow: hidden; }
+.shield img, .shield .sweep { position: absolute; left: 0; top: -116.6px; width: 643px; height: 643px; }
+.shield img { transition: filter .6s; }
+.shield:hover img { filter: brightness(1.18) drop-shadow(0 0 30px rgba(77,163,255,.35)); }
+.shield .sweep { -webkit-mask: url(art/services/shield.png) no-repeat 0 0 / 643px 643px; mask: url(art/services/shield.png) no-repeat 0 0 / 643px 643px; background: linear-gradient(115deg, transparent 38%, rgba(140,200,255,.0) 42%, rgba(170,215,255,.85) 50%, transparent 58%) 170% 0 / 300% 100% no-repeat; animation: sweep 4.8s cubic-bezier(.4,.1,.2,1) 1s infinite; mix-blend-mode: screen; }
+@keyframes sweep { 0% { background-position: 170% 0; } 45%, 100% { background-position: -70% 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.shield .glow { position: absolute; left: 160px; right: 160px; bottom: -10px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(77,163,255,.35), transparent); filter: blur(8px); animation: glow 6s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { opacity: .9; transform: scaleX(1); } 50% { opacity: .5; transform: scaleX(.85); } }
+
+/* What we do */
+.what { height: 675px; }
+.feat { position: absolute; top: 315.66px; width: 345px; height: 290px; cursor: default; }
+.feat .ico { left: 0; top: 0; }
+.feat .txt { position: absolute; top: 110.34px; width: 339px; }
+.feat .uline { position: absolute; left: 3px; top: 96px; width: 0; height: 2px; background: linear-gradient(90deg, var(--blue-l), transparent); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.feat:hover .uline { width: 120px; }
+.feat:hover .ico img { transform: translateY(-4px); filter: brightness(1.9); }
+.feat:hover .ico .gl { animation: glint 1.4s cubic-bezier(.4,.1,.2,1) infinite; }
+
+/* Our best service */
+.best { height: 666px; }
+.best .frame { position: absolute; left: 97.66px; top: 81px; clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(.6,.1,.2,1); }
+.best.in .frame { clip-path: inset(0 0 0 0); }
+.best .div { position: absolute; transform: scaleY(0); transform-origin: top; transition: transform 1.2s cubic-bezier(.6,.1,.2,1) .7s; }
+.best.in .div { transform: none; }
+.best-copy { position: absolute; left: 123px; top: 114.06px; width: 371px; }
+.best-copy h2 { margin: 24px 0 0; font-family: var(--display); font-weight: 500; font-size: 64px; line-height: 60px; letter-spacing: -0.025em; text-transform: capitalize; }
+.best-copy > p:not(.eyebrow) { margin: 24px 0 0; font-size: 16px; line-height: 24px; color: rgba(255,255,255,.65); }
+.best-copy .btn { margin-top: 24px; }
+.bcol { position: absolute; top: 83px; height: 374px; cursor: default; }
+.bcol::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 110%, rgba(16,100,190,.45), transparent 70%); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.bcol:hover::after { opacity: 1; }
+.bcol .txt { position: absolute; width: 339px; }
+.bcol .ico img { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s; }
+.bcol:hover .ico img { transform: rotate(90deg); filter: brightness(1.9); }
+
+/* Audit cycle */
+.cycle { height: 1081px; }
+.box .txt { width: 776px; }
+.spin { transform: rotate(var(--r)); transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.box:hover .spin, .box.hot .spin { transform: rotate(calc(var(--r) + 180deg)); }
+/* Card C: four dot tiles light up in a wave. */
+.tiles { left: 15px; top: 74px; width: 89px; height: 87px; }
+.tile { position: absolute; width: 36.67px; height: 36.67px; border: 1px solid #3d3d3d; transition: border-color .4s; }
+.tile b { position: absolute; left: 50%; top: 50%; width: 20px; display: grid; grid-template-columns: repeat(3, 4px); gap: 4px; transform: translate(-50%, -50%); }
+.tile i { width: 4px; height: 4px; background: #3d3d3d; transition: background-color .3s; }
+.box:hover .tile, .box.hot .tile { border-color: #3f6da3; }
+.box:hover .tile i, .box.hot .tile i { animation: dot 1.6s ease-in-out infinite; }
+@keyframes dot { 0%, 100% { background: #3d3d3d; } 35%, 55% { background: #8fc3ff; box-shadow: 0 0 6px rgba(143,195,255,.8); } }
+/* Card D: a chip with charging bars on each side. */
+.chip { left: 15px; top: 74.39px; width: 87px; height: 87px; }
+.chip .core { position: absolute; left: 8.73px; top: 8.73px; width: 69.08px; height: 69.08px; border: 1px solid #3d3d3d; overflow: hidden; transition: border-color .4s; }
+.chip .core img { position: absolute; left: 4.81px; top: 4.4px; }
+.chip .sq { position: absolute; width: 7px; height: 7px; background: #3d3d3d; transition: background-color .3s; }
+.chip .pins { position: absolute; display: flex; align-items: center; gap: 3px; width: 32px; height: 10px; padding: 0 0 0 1px; border: 1px solid #3d3d3d; transform-origin: 0 0; }
+.chip .pins i { width: 2px; height: 8px; background: #3d3d3d; flex: none; }
+.box:hover .chip .core, .box.hot .chip .core { border-color: #3f6da3; }
+.box:hover .chip .pins i, .box.hot .chip .pins i { animation: charge 1.4s steps(1) infinite; }
+@keyframes charge { 0% { background: #3d3d3d; } 30%, 80% { background: #8ef5c0; } }
+.box:hover .chip .sq, .box.hot .chip .sq { animation: dot 1.2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="chev" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+</defs></svg>
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="bars" id="bars"></div>
+  <header class="nav">
+    <a class="logo" href="index.html"><img src="art/nav-logo.png" alt="" width="28" height="34">VitaShield</a>
+    <nav class="menu" aria-label="Main">
+      <div><a class="item" href="index.html">Home</a></div>
+      <div class="dd"><button class="item active" type="button" aria-expanded="false">Product <svg class="chev"><use href="#chev"/></svg></button>
+        <div class="drop"><a href="services.html" aria-current="page">Decentralized Security Services<small>Automated auditing for smart contracts</small></a><a href="ai-agents.html">AI Agent Control<small>Real-time access control for AI operations</small></a></div></div>
+      <div><a class="item" href="index.html#trust">Pricing</a></div>
+      <div class="dd"><button class="item" type="button" aria-expanded="false">Documentation <svg class="chev"><use href="#chev"/></svg></button>
+        <div class="drop"><a href="#foot">Documentation<small>Guides and API reference</small></a><a href="#foot">Roadmap<small>What we're building next</small></a></div></div>
+      <div><a class="item" href="blog.html">Blog</a></div>
+    </nav>
+    <button class="btn white cta" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button>
+  </header>
+  <a class="pill" href="#logos">Trusted by scaling teams worldwide <svg class="arrow"><use href="#arrow"/></svg></a>
+  <div class="hero-copy">
+    <h1 id="headline">Your Personalized<br>Decentralized Security Services.</h1>
+    <p class="reveal">A self-auditing platform that enables teams to detect vulnerabilities, logic flaws, and unsafe upgrade paths continuously, without waiting for external audits.</p>
+    <div class="hero-btns reveal d1"><button class="btn ghost" type="button">Demo request <svg class="arrow"><use href="#arrow"/></svg></button><button class="btn blue" type="button">Free tier signup <svg class="arrow"><use href="#arrow"/></svg></button></div>
+  </div>
+  <div class="shield reveal d2" title="Protected"><i class="glow" aria-hidden="true"></i><div class="crop"><img src="art/services/shield.png" alt="Multilayer security shield" width="643" height="643"><i class="sweep" aria-hidden="true"></i></div></div>
+  <div class="logos reveal d3" id="logos">
+    <img src="logos/givaudan.png" alt="Givaudan" width="173" height="60">
+    <img src="logos/beacons.png" alt="Beacons" width="164" height="60">
+    <img src="logos/google.png" alt="Google" width="123" height="60">
+    <img src="logos/drom.png" alt="Drom Fragrances" width="132" height="60">
+    <img src="logos/amazon.png" alt="Amazon" width="123" height="60">
+    <img src="logos/godaddy.png" alt="GoDaddy" width="202" height="60">
+  </div>
+</section>
+
+<!-- What we do -->
+<section class="what" id="what">
+  <div class="head reveal"><p class="eyebrow orange">What we do</p><h2>Ship faster, safer. No guesswork.</h2>
+    <p>From self-serve hardening to expert-led reviews—and soon, verifiable on-chain certificates—AuditDApps helps you catch issues early and prove security with confidence.</p></div>
+  <button class="btn blue head-btn reveal" type="button">Demo request <svg class="arrow"><use href="#arrow"/></svg></button>
+  <div class="feat reveal d1" style="left:99.5px"><span class="ico" style="left:0px;top:0px;width:78.23px;height:78.49px;--m:url(art/services/feature-icon.svg)"><img src="art/services/feature-icon.svg" alt="" width="78.23" height="78.49"><i class="gl"></i></span><i class="uline"></i>
+    <div class="txt" style="left:2.5px"><h3>Self-Audit for Empowered Security</h3><p>Our self-audit service puts the power of security directly in your hands. With an intuitive checklist, easily assess and enhance your DApp’s security posture based on industry best practices.</p></div></div>
+  <div class="feat reveal d2" style="left:519.5px"><span class="ico" style="left:0px;top:0px;width:78.23px;height:78.49px;--m:url(art/services/feature-icon.svg)"><img src="art/services/feature-icon.svg" alt="" width="78.23" height="78.49"><i class="gl"></i></span><i class="uline"></i>
+    <div class="txt" style="left:0.5px"><h3>Manual Audit by Blockchain Experts</h3><p>For teams needing deeper assurance, our experts perform manual reviews to uncover intricate risks, validate fixes, and provide clear, prioritized recommendations.</p></div></div>
+  <div class="feat reveal d3" style="left:939.5px"><span class="ico" style="left:0px;top:0px;width:78.23px;height:78.49px;--m:url(art/services/feature-icon.svg)"><img src="art/services/feature-icon.svg" alt="" width="78.23" height="78.49"><i class="gl"></i></span><i class="uline"></i>
+    <div class="txt" style="left:0.5px"><h3>Blockchain Certificate (NFT)</h3><p>Mint a verifiable, on-chain security certificate as an NFT—proof of audit you can share with users &amp; partners. Includes metadata for audit scope, date, and hash of findings.</p></div></div>
+</section>
+
+<!-- Our best service -->
+<section class="best" id="best">
+  <img class="frame" src="art/services/best-frame.svg" alt="" width="1244.68" height="503.621">
+  <img class="div" src="art/services/best-divider-1.svg" alt="" style="left:525.4px;top:81.1px" width="2" height="377.52">
+  <img class="div" src="art/services/best-divider-2.svg" alt="" style="left:931.14px;top:81.3px" width="2" height="376.528">
+  <div class="best-copy reveal"><p class="eyebrow yellow">Our featured services</p><h2>Our Best Service</h2>
+    <p>Tools and expertise to navigate the complex landscape of DApp security— from self-serve hardening to expert reviews—so you can ship with confidence.</p>
+    <button class="btn pink" type="button">Demo request <svg class="arrow"><use href="#arrow"/></svg></button></div>
+  <div class="bcol reveal d2" style="left:527.4px;width:404px"><span class="ico" style="left:46.1px;top:101.86px;width:63.46px;height:63.32px;--m:url(art/services/best-icon-1.svg)"><img src="art/services/best-icon-1.svg" alt="" width="63.46" height="63.32"><i class="gl"></i></span>
+    <div class="txt" style="left:47.6px;top:196.38px"><h3>Empowering You for Robust Security</h3><p>Embark on a journey of empowerment with AuditDApps. Use our guided self-audit framework to harden your DApp early with industry-aligned checks and fast, actionable feedback.</p></div></div>
+  <div class="bcol reveal d3" style="left:933.14px;width:408px"><span class="ico" style="left:46.36px;top:104.36px;width:63.14px;height:63px;--m:url(art/services/best-icon-2.svg)"><img src="art/services/best-icon-2.svg" alt="" width="63.14" height="63"><i class="gl"></i></span>
+    <div class="txt" style="left:47.86px;top:198.23px"><h3>Unparalleled Scrutiny for Your DApp</h3><p>When you need deeper assurance, our experts provide meticulous manual reviews that surface subtle risks, validate fixes, and prioritize what truly matters.</p></div></div>
+</section>
+
+<!-- Our audit cycle -->
+<section class="cycle" id="cycle">
+  <div class="head reveal"><p class="eyebrow orange">Working cycle</p><h2>Our Audit Cycle</h2>
+    <p>A clear, repeatable path from project setup to shareable proof of security—built for modern web3 teams.</p></div>
+  <button class="btn blue head-btn reveal" type="button">Demo request <svg class="arrow"><use href="#arrow"/></svg></button>
+
+  <article class="box reveal d1" style="left:100px;top:241px;width:823px;height:334px">
+    <img class="brk top" src="art/services/cycle-top-wide.svg" alt="" style="left:-0.47px;top:-0.5px" width="822.071" height="25"><img class="brk flip" src="art/services/cycle-bottom-wide.svg" alt="" style="left:-0.21px;top:306.5px" width="821.589" height="26">
+    <span class="ico spin" data-r="138.32" style="left:30.33px;top:76.7px;width:93.69px;height:91.54px;--m:url(art/services/cycle-icon-1.svg)"><img src="art/services/cycle-icon-1.svg" alt="" width="93.69" height="91.54"><i class="gl"></i></span>
+    <div class="txt" style="left:15.28px;top:216.28px"><h3>DApps Project Development</h3><p>Set up your project and initialize a new audit using our guided, best-practice workflow.</p></div>
+  </article>
+  <article class="box reveal d2" style="left:939px;top:243px;width:370px;height:332px">
+    <img class="brk top" src="art/services/cycle-top-narrow.svg" alt="" style="left:-0.5px;top:-0.5px" width="369" height="25"><img class="brk flip" src="art/services/cycle-bottom-narrow.svg" alt="" style="left:-0.51px;top:306.5px" width="368.998" height="23.7114">
+    <div class="tiles" aria-hidden="true">
+      <span class="tile" style="left:0.85px;top:0"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span><span class="tile" style="left:0;top:49.47px"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+      <span class="tile" style="left:52.03px;top:0"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span><span class="tile" style="left:51.17px;top:49.47px"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+    </div>
+    <div class="txt" style="left:15px;top:192.14px;width:338px"><h3>Audit with Audit Dapps</h3><p>Run automated checks and structured reviews to surface real security risks—not noise.</p></div>
+  </article>
+  <article class="box reveal d1" style="left:102px;top:609.61px;width:370px;height:332px">
+    <img class="brk top" src="art/services/cycle-top-narrow.svg" alt="" style="left:-0.5px;top:-0.5px" width="369" height="25"><img class="brk flip" src="art/services/cycle-bottom-narrow.svg" alt="" style="left:-0.51px;top:306.5px" width="368.998" height="23.7114">
+    <div class="chip" aria-hidden="true">
+      <span class="core"><img src="art/services/cycle-icon-frame.svg" alt="" width="57.4644" height="58.2924">
+        <i class="sq" style="left:16.04px;top:16.54px"></i><i class="sq" style="left:31.04px;top:16.54px"></i><i class="sq" style="left:46.04px;top:16.54px"></i>
+        <i class="sq" style="left:16.04px;top:31.54px"></i><i class="sq" style="left:31.04px;top:31.54px"></i><i class="sq" style="left:46.04px;top:31.54px"></i>
+        <i class="sq" style="left:16.04px;top:45.54px"></i><i class="sq" style="left:31.04px;top:45.54px"></i><i class="sq" style="left:46.04px;top:45.54px"></i></span>
+      <span class="pins" style="left:28.14px;top:0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="pins" style="left:28.14px;top:76px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="pins" style="left:76.14px;top:60px;transform:rotate(-90deg)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="pins" style="left:0;top:60px;width:33px;transform:rotate(-90deg)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="txt" style="left:15px;top:192.4px;width:338px"><h3>Audit with Audit Dapps</h3><p>Run automated checks and structured reviews to surface real security risks—not noise.</p></div>
+  </article>
+  <article class="box reveal d2" style="left:488px;top:607.61px;width:823px;height:334px">
+    <img class="brk top" src="art/services/cycle-top-wide.svg" alt="" style="left:-0.47px;top:-0.5px" width="822.071" height="25"><img class="brk flip" src="art/services/cycle-bottom-wide.svg" alt="" style="left:-0.21px;top:306.5px" width="821.589" height="26">
+    <span class="ico pop" style="left:15.14px;top:76.39px;width:88.08px;height:80.53px;--m:url(art/services/cycle-icon-2.svg)"><img src="art/services/cycle-icon-2.svg" alt="" width="88.08" height="80.53"><i class="gl"></i></span>
+    <div class="txt" style="left:15.14px;top:188.92px;width:504px"><h3>DApps Project Development</h3><p style="width:342px">Set up your project and initialize a new audit using our guided, best-practice workflow.</p></div>
+  </article>
+</section>
+
+<!-- Footer (same as the landing page) -->
+<footer class="foot dots-bg" id="foot">
+  <i class="vline" style="left:100px"></i><i class="vline" style="left:1340px"></i>
+  <img class="pixel" src="art/foot-pixel.png" alt="" width="102" height="78">
+  <div class="cols">
+    <div><h4>Company</h4><a href="index.html#trust">Pricing</a><a href="index.html#who">How it works</a></div>
+    <div><h4>Resources</h4><a href="#foot">Documentation</a><a href="#foot">Roadmap</a></div>
+    <div><h4>Ecosystem</h4><a href="#foot">Terms &amp; Conditions</a><a href="#foot">Cookie Policy</a></div>
+    <div><h4>Connect</h4><a href="#foot">X(Twitter)</a><a href="#foot">LinkedIn</a></div>
+  </div>
+  <div class="mark"><img src="art/foot-mark.png" alt="Vitashield" width="1016" height="171"><svg class="dimmer shieldots" viewBox="0 0 150 171" style="left:0px;top:0px;width:150px;height:171px" aria-hidden="true"><circle cx="64.2" cy="15.0" r="4.3" style="animation-delay:0.00s;animation-duration:2.00s"/><circle cx="82.3" cy="15.0" r="4.3" style="animation-delay:-1.89s;animation-duration:2.45s"/><circle cx="31.1" cy="35.8" r="7.9" style="animation-delay:-0.81s;animation-duration:2.90s"/><circle cx="55.1" cy="36.2" r="7.5" style="animation-delay:-2.70s;animation-duration:3.35s"/><circle cx="91.7" cy="36.2" r="7.5" style="animation-delay:-1.62s;animation-duration:2.00s"/><circle cx="115.8" cy="36.2" r="7.5" style="animation-delay:-0.54s;animation-duration:2.45s"/><circle cx="9.8" cy="39.4" r="4.3" style="animation-delay:-2.43s;animation-duration:2.90s"/><circle cx="137.0" cy="39.4" r="4.3" style="animation-delay:-1.35s;animation-duration:3.35s"/><circle cx="58.7" cy="57.1" r="4.8" style="animation-delay:-0.27s;animation-duration:2.00s"/><circle cx="88.6" cy="57.5" r="4.3" style="animation-delay:-2.16s;animation-duration:2.45s"/><circle cx="31.1" cy="66.2" r="7.5" style="animation-delay:-1.08s;animation-duration:2.90s"/><circle cx="115.8" cy="66.5" r="7.9" style="animation-delay:0.00s;animation-duration:3.35s"/><circle cx="10.2" cy="69.3" r="4.3" style="animation-delay:-1.89s;animation-duration:2.00s"/><circle cx="137.0" cy="69.3" r="4.3" style="animation-delay:-0.81s;animation-duration:2.45s"/><circle cx="58.7" cy="81.1" r="4.3" style="animation-delay:-2.70s;animation-duration:2.90s"/><circle cx="87.4" cy="81.1" r="5.1" style="animation-delay:-1.62s;animation-duration:3.35s"/><circle cx="34.3" cy="93.7" r="4.3" style="animation-delay:-0.54s;animation-duration:2.00s"/><circle cx="112.6" cy="93.7" r="4.3" style="animation-delay:-2.43s;animation-duration:2.45s"/><circle cx="73.6" cy="96.9" r="7.5" style="animation-delay:-1.35s;animation-duration:2.90s"/><circle cx="9.8" cy="100.0" r="4.3" style="animation-delay:-0.27s;animation-duration:3.35s"/><circle cx="137.0" cy="100.0" r="4.3" style="animation-delay:-2.16s;animation-duration:2.00s"/><circle cx="34.3" cy="117.7" r="4.8" style="animation-delay:-1.08s;animation-duration:2.45s"/><circle cx="58.7" cy="118.1" r="4.3" style="animation-delay:0.00s;animation-duration:2.90s"/><circle cx="88.6" cy="118.1" r="4.3" style="animation-delay:-1.89s;animation-duration:3.35s"/><circle cx="112.6" cy="118.1" r="4.3" style="animation-delay:-0.81s;animation-duration:2.00s"/><circle cx="33.9" cy="135.5" r="4.3" style="animation-delay:-2.70s;animation-duration:2.45s"/><circle cx="58.3" cy="135.5" r="4.3" style="animation-delay:-1.62s;animation-duration:2.90s"/><circle cx="88.6" cy="135.8" r="4.8" style="animation-delay:-0.54s;animation-duration:3.35s"/><circle cx="112.6" cy="135.8" r="4.3" style="animation-delay:-2.43s;animation-duration:2.00s"/><circle cx="52.4" cy="154.0" r="4.0" style="animation-delay:-1.35s;animation-duration:2.45s"/><circle cx="94.5" cy="154.0" r="4.3" style="animation-delay:-0.27s;animation-duration:2.90s"/><circle cx="76.4" cy="166.2" r="4.3" style="animation-delay:-2.16s;animation-duration:3.35s"/></svg><i class="shine" aria-hidden="true"></i></div>
+  <div class="track" aria-hidden="true"><div id="track"></div></div>
+</footer>
+</div>
+<script src="sub.js"></script>
+<script>
+// Rotated icons keep their design angle and turn further on hover.
+document.querySelectorAll('.spin').forEach(function (n) { n.style.setProperty('--r', n.dataset.r + 'deg'); });
+// Stagger the dot and pin animations so they run as a wave.
+document.querySelectorAll('.tile i, .chip .sq').forEach(function (d, i) { d.style.animationDelay = ((i % 9) * .09 + Math.floor(i / 9) * .2) + 's'; });
+document.querySelectorAll('.chip .pins').forEach(function (p) { [].forEach.call(p.children, function (d, i) { d.style.animationDelay = (i * .12) + 's'; }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="126.266" height="130.451" viewBox="0 0 126.266 130.451" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1321314633">
+<mask id="stroke0_0_360" fill="white">
+<path d="M63.1328 2.27701L117.807 98.4074H8.45819L63.1328 2.27701Z"/>
+</mask>
+<path id="Polygon 4" d="M63.1328 2.27701L117.807 98.4074H8.45819L63.1328 2.27701Z" stroke-width="8" stroke="#3D3D3D" mask="url(#stroke0_0_360)"/>
+<path id="Vector 117" d="M63.1325 5.28362V7.43099M63.1325 56.8206V54.6733M63.1325 11.7257V16.0205M63.1325 20.3152V24.61M63.1325 28.9048V33.1995M63.1325 37.4943V41.789M63.1325 46.0838V50.3785" stroke-width="2" stroke="url(#paint0_linear_0_360)"/>
+<path id="Vector 118" d="M10.8137 97.1267L12.592 96.1324M60.6076 69.2867L58.8293 70.2809M16.1487 94.1438L19.7054 92.1552M23.2622 90.1667L26.8189 88.1781M30.3756 86.1895L33.9323 84.201M37.489 82.2124L41.0457 80.2238M44.6024 78.2352L48.1591 76.2467M51.7158 74.2581L55.2725 72.2695" stroke-width="2" stroke="url(#paint1_linear_0_360)"/>
+<path id="Vector 119" d="M114.551 96.6903L112.863 95.5485M74.0345 69.2866L75.7227 70.4285M109.487 93.2648L106.11 90.9812M102.734 88.6976L99.3576 86.4139M95.9812 84.1303L92.6048 81.8466M89.2284 79.563L85.8519 77.2794M82.4755 74.9957L79.0991 72.7121" stroke-width="2" stroke="url(#paint2_linear_0_360)"/>
+<circle id="Ellipse 11774" cx="63.133" cy="65.2254" r="6.64185" fill="#3D3D3D"/>
+<circle id="Ellipse 11775" cx="63.0553" cy="3.70403" r="3.70403" fill="#3D3D3D"/>
+<circle id="Ellipse 11776" cx="9.19245" cy="97.1267" r="3.70403" fill="#3D3D3D"/>
+<circle id="Ellipse 11777" cx="116.3" cy="97.1267" r="3.70403" fill="#3D3D3D"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_360" x1="63.1325" y1="56.8206" x2="63.1325" y2="3.99519" gradientUnits="userSpaceOnUse">
+<stop stop-color="#080808"/>
+<stop offset="1" stop-color="#3D3D3D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_360" x1="60.6076" y1="69.2867" x2="9.56882" y2="97.8227" gradientUnits="userSpaceOnUse">
+<stop stop-color="#080808"/>
+<stop offset="1" stop-color="#3D3D3D"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_360" x1="74.0345" y1="69.2866" x2="115.564" y2="97.3754" gradientUnits="userSpaceOnUse">
+<stop stop-color="#080808"/>
+<stop offset="1" stop-color="#3D3D3D"/>
+</linearGradient>
+</defs>
+</svg>

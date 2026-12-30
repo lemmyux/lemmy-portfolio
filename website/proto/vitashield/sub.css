@@ -1,0 +1,149 @@
+/* Shared styles for the VitaShield sub pages (services, ai-agents, blog, blog-post).
+   Copied from the landing page (index.html) so the menu, hero, reveals and footer look and move the same. */
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #b9b9b9;
+  --dim: #7a7a7a;
+  --blue: #0b7ff5;
+  --blue-l: #4da3ff;
+  --line: #2a2a2a;
+  --card: #141414;
+  --sans: "Inter", system-ui, sans-serif;
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+body { overflow-x: hidden; color: var(--fg); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body.cover { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+.page { position: absolute; top: 0; left: 0; width: 1440px; transform-origin: 0 0; }
+section, header, footer { position: relative; width: 1440px; }
+.arrow { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 14px; white-space: nowrap; border: 0; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .2s, color .2s, box-shadow .2s, transform .2s; }
+.btn:hover .arrow { transform: translateX(3px); }
+.btn:active { transform: translateY(1px); }
+.btn.dark { background: #1c1c1c; color: #fff; }
+.btn.dark:hover { background: #2a2a2a; }
+.btn.blue { background: var(--blue); color: #fff; }
+.btn.blue:hover { background: #2b91ff; box-shadow: 0 0 0 4px rgba(11,127,245,.25); }
+.btn.white { background: #fff; color: #000; }
+.btn.white:hover { background: #e9f3ff; box-shadow: 0 0 0 4px rgba(255,255,255,.12); }
+.dots-bg { background-image: radial-gradient(circle, rgba(255,255,255,.13) 1px, transparent 1.4px); background-size: 22px 22px; background-position: 6px 6px; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Hero ---------- */
+.hero { height: 1013px; overflow: hidden; background: linear-gradient(180deg, #0a80e4 0, rgba(10,128,228,.55) 90px, rgba(10,128,228,0) 230px), #000; }
+.bars { position: absolute; inset: 0; pointer-events: none; }
+.bar { position: absolute; top: 0; background: linear-gradient(180deg, #0a80e4 0%, rgba(9,110,205,.8) 35%, rgba(6,70,140,.35) 72%, transparent 100%); transform-origin: top; animation: breathe 7s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.93); } }
+.nav { position: absolute; top: 0; left: 0; right: 0; height: 72px; z-index: 5; }
+.logo { position: absolute; left: 108px; top: 21px; display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+.logo img { display: block; width: 28px; height: 34px; margin: -3px -2px -2px; }
+.menu { position: absolute; left: 440px; top: 16px; display: flex; gap: 16px; }
+.menu > div { position: relative; }
+.menu .item { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; font-size: 16px; font-weight: 500; color: #fff; cursor: pointer; border-radius: 6px; transition: background-color .2s, color .2s; background: none; border: 0; }
+.menu .item.active { color: #7cbcff; }
+.menu .item:hover, .menu .open > .item { background: rgba(255,255,255,.08); }
+.menu .chev { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .2s; }
+.menu .open .chev { transform: rotate(180deg); }
+.drop { position: absolute; top: 48px; left: 0; min-width: 260px; padding: 8px; background: rgba(8,16,28,.92); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.open > .drop { opacity: 1; transform: none; pointer-events: auto; }
+.drop a { display: block; padding: 10px 12px; border-radius: 6px; font-size: 14px; }
+.drop a small { display: block; margin-top: 2px; font-size: 12px; color: var(--dim); }
+.drop a:hover { background: rgba(77,163,255,.12); }
+.nav .cta { position: absolute; left: 1179px; top: 16px; }
+.pill { position: absolute; left: 594px; top: 88px; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 14px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.12); font-size: 13px; color: #d6e6f8; cursor: pointer; transition: background-color .2s; }
+.pill:hover { background: rgba(255,255,255,.16); }
+.pill:hover .arrow { transform: translateX(3px); }
+.hero-copy { position: absolute; left: 214px; top: 150px; width: 1012px; text-align: center; }
+.hero h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 64px; line-height: 79px; letter-spacing: -0.02em; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
+.hero h1 .w { display: inline-block; opacity: 0; transform: translateY(24px); filter: blur(6px); animation: word .9s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes word { to { opacity: 1; transform: none; filter: none; } }
+.hero-copy p { width: 912px; margin: 24px auto 0; font-size: 18px; line-height: 24px; color: #cfd6df; }
+.hero-btns { display: flex; justify-content: center; gap: 16px; margin-top: 32px; }
+.logos { position: absolute; left: 0; right: 0; top: 897px; height: 57px; display: flex; align-items: center; justify-content: center; gap: 50px; }
+.logos img { display: block; height: auto; opacity: .9; mix-blend-mode: screen; transition: opacity .2s, filter .2s; }
+.logos img:hover { opacity: 1; filter: brightness(1.6); }
+.dimmer { position: absolute; z-index: 2; pointer-events: none; overflow: visible; }
+.dimmer circle { fill: #000; opacity: 0; animation: dim 2.4s ease-in-out infinite; }
+@keyframes dim { 0%, 100% { opacity: 0; } 50% { opacity: .72; } }
+/* ---------- Footer ---------- */
+.foot { height: 643px; overflow: hidden; }
+.vline { position: absolute; top: 0; bottom: 29px; width: 1px; background: #3a3a3a; }
+.cols { position: absolute; left: 240px; top: 136px; display: flex; }
+.cols div { display: flex; flex-direction: column; gap: 8px; }
+.cols div:nth-child(1) { width: 291.5px; }
+.cols div:nth-child(2) { width: 281.75px; }
+.cols div:nth-child(3) { width: 303.88px; }
+.cols h4 { margin: 0 0 8px; font-size: 15px; font-weight: 400; color: #6d6d6d; }
+.cols a { font-size: 15px; line-height: 24px; color: #e8e8e8; transition: color .2s, transform .2s; }
+.cols a:hover { color: var(--blue-l); transform: translateX(3px); }
+.pixel { position: absolute; left: 1227px; top: 24px; width: 102px; height: 78px; animation: pix 2.4s steps(1) infinite; }
+@keyframes pix { 50% { filter: brightness(1.35) saturate(1.2); } 75% { opacity: .7; } }
+.mark { position: absolute; left: 212px; top: 334px; width: 1016px; height: 171px; }
+.mark img { display: block; width: 1016px; height: 171px; }
+.mark .shine { position: absolute; inset: 0; -webkit-mask: url(art/foot-mark.png) no-repeat 0 0 / 1016px 171px; mask: url(art/foot-mark.png) no-repeat 0 0 / 1016px 171px; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.55) 48%, transparent 60%) 160% 0 / 250% 100% no-repeat; transition: background-position 1.8s ease; }
+.mark:hover .shine, .foot.in .mark .shine { background-position: -60% 0; }
+.track { position: absolute; left: 0; right: 0; bottom: 0; height: 29px; overflow: hidden; background: #0b4f27; }
+.track div { position: absolute; top: 0; left: 0; display: flex; width: 2880px; height: 29px; animation: track 18s linear infinite; }
+.track i { position: absolute; top: 0; height: 29px; border-radius: 15px; background: #8ef5c0; }
+@keyframes track { to { transform: translateX(-1440px); } }
+
+/* ---------- Sub-page additions ---------- */
+/* Pages fade in on load and out when you move to another page. */
+body { animation: pagein .7s cubic-bezier(.2,.7,.2,1) both; }
+body.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .32s ease, transform .32s ease; }
+@keyframes pagein { from { opacity: 0; } to { opacity: 1; } }
+.hero h1 { text-transform: capitalize; line-height: 75px; }
+.btn.ghost { background: rgba(232,230,236,.11); color: #fff; }
+.btn.ghost:hover { background: rgba(232,230,236,.2); }
+.btn.pink { background: #f969fd; color: #fff; }
+.btn.pink:hover { background: #fb8afe; box-shadow: 0 0 0 4px rgba(249,105,253,.25); }
+.hero-copy.wide { left: 126px; width: 1188px; }
+.hero-copy p { font-size: 16px; color: rgba(255,255,255,.75); }
+/* Section heading: small coloured label, title and intro (from the design's section heads). */
+.head { position: absolute; left: 100px; top: 82px; width: 1074px; }
+.eyebrow { margin: 0; font-family: var(--display); font-weight: 500; font-size: 12px; line-height: 27px; text-transform: capitalize; }
+.head h2 { margin: 16px 0 0; font-family: var(--display); font-weight: 500; font-size: 32px; line-height: 40px; letter-spacing: -0.02em; text-transform: capitalize; }
+.head p { margin: 16px 0 0; font-size: 16px; line-height: 24px; color: rgba(255,255,255,.65); }
+.head-btn { position: absolute; left: 1198px; top: 83px; }
+.head .eyebrow { margin: 0; }
+.eyebrow.orange { color: #fe8b5a; } .eyebrow.yellow { color: #ffe224; } .eyebrow.pinkc { color: #f969fd; }
+.txt h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 30px; letter-spacing: -0.02em; text-transform: capitalize; }
+.txt p, .txt li { font-size: 12px; line-height: 24px; color: rgba(255,255,255,.65); }
+.txt p { margin: 16px 0 0; }
+.txt ul, .txt ol { margin: 16px 0 0; padding-left: 18px; }
+.txt ol + ul, .txt ul + ol { margin-top: 0; }
+/* Framed cards: corner brackets from the design, a lift and blue wash on hover (like the landing cards). */
+.box { position: absolute; border: 1px solid #323131; background: #141414; overflow: hidden; cursor: pointer; transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s, border-color .45s, opacity .8s cubic-bezier(.2,.7,.2,1); }
+.box.soft { background: linear-gradient(180deg, rgba(159,155,155,.1), rgba(35,34,34,.1)); }
+.box::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,90,180,0) 35%, rgba(14,90,175,.35) 85%, rgba(16,100,190,.5)); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.box:hover, .box.hot { transform: translateY(-4px); border-color: rgba(75,156,255,.7); box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+.box:hover::before, .box.hot::before { opacity: 1; }
+.box > * { position: absolute; }
+.brk { display: block; pointer-events: none; opacity: .75; transition: opacity .4s, filter .4s, transform .5s cubic-bezier(.2,.7,.2,1); }
+.brk.flip { transform: scaleY(-1); }
+.box:hover .brk, .box.hot .brk { opacity: 1; filter: drop-shadow(0 0 6px rgba(77,163,255,.7)) brightness(1.3); }
+.box:hover .brk.top, .box.hot .brk.top { transform: translateY(3px); }
+.box:hover .brk.flip, .box.hot .brk.flip { transform: scaleY(-1) translateY(3px); }
+/* Glint: a light band sweeps across an icon, cut to the icon's own shape. */
+.ico { position: absolute; display: block; }
+.ico img { display: block; position: relative; transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s; }
+.ico .gl { position: absolute; inset: 0; -webkit-mask: var(--m) no-repeat 0 0 / 100% 100%; mask: var(--m) no-repeat 0 0 / 100% 100%; background: linear-gradient(110deg, transparent 35%, rgba(150,205,255,.95) 50%, transparent 65%) 180% 0 / 300% 100% no-repeat; pointer-events: none; }
+.in .ico .gl, .ico.go .gl { animation: glint 1.6s cubic-bezier(.4,.1,.2,1) .3s both; }
+.box:hover .ico .gl, .box.hot .ico .gl, .col:hover .ico .gl { animation: glint 1.4s cubic-bezier(.4,.1,.2,1) infinite; }
+@keyframes glint { from { background-position: 180% 0; } to { background-position: -80% 0; } }
+.box:hover .ico img, .box.hot .ico img { filter: brightness(1.8); }
+/* Icons that grow a little when their card is hovered. */
+.pop img { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .5s; }
+.box:hover .pop img, .box.hot .pop img { transform: scale(1.12) translateY(-3px); }
+/* Staggered reveal for groups. */
+.reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; } .reveal.d4 { transition-delay: .4s; }
+.foot { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal, .hero h1 .w { opacity: 1 !important; transform: none !important; filter: none !important; } }
+/* Clip rather than hide, so focusing a button can never scroll these sections sideways. */
+.hero, .box, .solution, .cbox, .post, .pimg, .fig, .foot { overflow: clip; }
